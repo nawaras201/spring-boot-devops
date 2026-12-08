@@ -22,5 +22,23 @@ pipeline {
                 sh 'mvn compile'
             }
         }
+
+        stage('Build') {
+            steps {
+                sh 'mvn clean package -DskipTests'
+            }
+        }
+
+        stage('Build Docker Image') {
+            steps {
+                sh 'docker build -t backend-app:latest .'
+            }
+        }
+
+        stage('Deploy with Docker Compose') {
+            steps {
+                sh 'docker compose up -d'
+            }
+        }
     }
 }
